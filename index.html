@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jotham | Portfolio</title>
+  <meta name="description" content="Portfolio ni Jotham - mga web systems at sites na ginawa ko.">
+  <meta name="theme-color" content="#0b1020">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b1020; --bg2:#101936; --card:#141d3a; --card2:#18224a;
+      --line:rgba(255,255,255,.08); --text:#eef2ff; --muted:#aab3d6;
+      --accent:#7cf7c5; --accent2:#7db7ff; --warm:#ffd37a;
+      --radius:18px; --max:1120px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0; color:var(--text); background:var(--bg);
+      font-family:"Space Grotesk",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+      line-height:1.55; overflow-x:hidden;
+    }
+    a{color:inherit; text-decoration:none}
+    .bg{
+      position:fixed; inset:0; z-index:-2;
+      background:
+        radial-gradient(ellipse 900px 500px at 10% -10%, rgba(124,247,197,.18), transparent 60%),
+        radial-gradient(ellipse 700px 500px at 90% 10%, rgba(125,183,255,.16), transparent 60%),
+        radial-gradient(ellipse 600px 500px at 50% 120%, rgba(255,211,122,.10), transparent 60%),
+        linear-gradient(180deg, #0b1020 0%, #0e1530 100%);
+    }
+    .grid{
+      position:fixed; inset:0; z-index:-1; opacity:.35;
+      background-image:
+        linear-gradient(var(--line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--line) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse 70% 70% at 50% 20%, #000 30%, transparent 100%);
+    }
+    .wrap{max-width:var(--max); margin:0 auto; padding:0 24px}
+    header{
+      position:sticky; top:0; z-index:20;
+      backdrop-filter:saturate(140%) blur(14px);
+      background:rgba(11,16,32,.72); border-bottom:1px solid var(--line);
+    }
+    .nav{display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:72px}
+    .brand{display:flex; align-items:center; gap:12px; font-weight:700; letter-spacing:.2px}
+    .logo{
+      width:38px; height:38px; border-radius:12px; display:grid; place-items:center;
+      background:linear-gradient(135deg, rgba(124,247,197,.25), rgba(125,183,255,.25));
+      border:1px solid rgba(255,255,255,.12); color:var(--accent); font-family:"IBM Plex Mono",monospace; font-size:15px;
+      box-shadow:0 8px 24px rgba(0,0,0,.25);
+    }
+    .navlinks{display:flex; gap:22px; align-items:center; color:var(--muted); font-size:14px}
+    .navlinks a:hover{color:var(--text)}
+    .pill{
+      display:inline-flex; align-items:center; gap:8px; padding:10px 16px; border-radius:999px;
+      background:rgba(124,247,197,.1); color:var(--accent); border:1px solid rgba(124,247,197,.28);
+      font-size:14px; font-weight:600;
+    }
+    .pill:hover{background:rgba(124,247,197,.16)}
+    .hero{padding:88px 0 40px}
+    .eyebrow{
+      display:inline-flex; align-items:center; gap:10px; font-family:"IBM Plex Mono",monospace;
+      font-size:13px; color:var(--accent); letter-spacing:.6px; text-transform:uppercase;
+    }
+    .eyebrow::before{content:""; width:28px; height:1px; background:var(--accent)}
+    h1{
+      margin:18px 0 16px; font-size:clamp(38px, 7vw, 76px); line-height:1.02; letter-spacing:-1.5px;
+      max-width:900px;
+    }
+    .grad{background:linear-gradient(135deg, #fff 30%, var(--accent) 75%, var(--accent2) 100%);
+      -webkit-background-clip:text; background-clip:text; color:transparent}
+    .lead{max-width:680px; font-size:18px; color:var(--muted); margin:0 0 28px}
+    .cta{display:flex; gap:14px; flex-wrap:wrap; align-items:center}
+    .btn{
+      display:inline-flex; align-items:center; gap:10px; padding:14px 22px; border-radius:14px;
+      font-weight:700; font-size:15px; border:1px solid transparent; transition:.2s ease;
+    }
+    .btn-primary{background:var(--accent); color:#062016; box-shadow:0 10px 30px rgba(124,247,197,.18)}
+    .btn-primary:hover{transform:translateY(-2px); box-shadow:0 14px 36px rgba(124,247,197,.26)}
+    .btn-ghost{border-color:var(--line); color:var(--text); background:rgba(255,255,255,.03)}
+    .btn-ghost:hover{background:rgba(255,255,255,.07); border-color:rgba(255,255,255,.16)}
+    .stats{
+      display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px;
+      margin-top:44px; max-width:720px;
+    }
+    .stat{padding:18px 0; border-top:1px solid var(--line)}
+    .stat b{display:block; font-size:28px; letter-spacing:-.5px}
+    .stat span{color:var(--muted); font-size:13px}
+    section{padding:56px 0}
+    .section-head{display:flex; align-items:flex-end; justify-content:space-between; gap:20px; margin-bottom:28px; flex-wrap:wrap}
+    .kicker{font-family:"IBM Plex Mono",monospace; color:var(--accent); font-size:12px; letter-spacing:.8px; text-transform:uppercase; margin-bottom:10px}
+    h2{margin:0; font-size:clamp(28px,4.5vw,44px); letter-spacing:-1px; line-height:1.1}
+    .section-head p{margin:0; color:var(--muted); max-width:520px}
+    .projects{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:20px}
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.015));
+      border:1px solid var(--line); border-radius:var(--radius); padding:24px;
+      transition:.25s ease; display:flex; flex-direction:column; min-height:220px;
+      position:relative; overflow:hidden;
+    }
+    .card:hover{transform:translateY(-4px); border-color:rgba(124,247,197,.28); background:linear-gradient(180deg, rgba(124,247,197,.06), rgba(255,255,255,.02))}
+    .card-top{display:flex; align-items:flex-start; justify-content:space-between; gap:12px; margin-bottom:18px}
+    .icon{
+      width:46px; height:46px; border-radius:14px; display:grid; place-items:center;
+      font-size:22px; background:rgba(255,255,255,.05); border:1px solid var(--line);
+    }
+    .tag{
+      font-family:"IBM Plex Mono",monospace; font-size:11px; color:var(--muted);
+      padding:6px 10px; border-radius:999px; border:1px solid var(--line); background:rgba(255,255,255,.03);
+      white-space:nowrap;
+    }
+    .card h3{margin:0 0 8px; font-size:20px; letter-spacing:-.2px}
+    .card p{margin:0; color:var(--muted); font-size:14px; flex:1}
+    .card-foot{margin-top:20px; display:flex; align-items:center; justify-content:space-between; gap:12px; font-size:13px}
+    .link{color:var(--accent); font-weight:600; display:inline-flex; align-items:center; gap:8px}
+    .link svg{transition:.2s ease}
+    .card:hover .link svg{transform:translate(3px,-3px)}
+    .meta{color:#7f8ab3; font-family:"IBM Plex Mono",monospace; font-size:11px}
+    .about{
+      display:grid; grid-template-columns:1.1fr .9fr; gap:24px; align-items:stretch;
+    }
+    .panel{
+      background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.015));
+      border:1px solid var(--line); border-radius:var(--radius); padding:28px;
+    }
+    .panel p{color:var(--muted); margin:0 0 14px}
+    .panel p:last-child{margin-bottom:0}
+    .chips{display:flex; flex-wrap:wrap; gap:10px; margin-top:18px}
+    .chip{
+      padding:9px 14px; border-radius:999px; background:rgba(255,255,255,.04);
+      border:1px solid var(--line); font-size:13px; color:#d7def5;
+    }
+    .contact-box{
+      display:flex; align-items:center; justify-content:space-between; gap:24px; flex-wrap:wrap;
+      padding:32px; border-radius:24px; border:1px solid rgba(124,247,197,.2);
+      background:linear-gradient(135deg, rgba(124,247,197,.10), rgba(125,183,255,.06) 60%, rgba(255,255,255,.02));
+    }
+    .contact-box h2{margin-bottom:8px}
+    .contact-box p{margin:0; color:var(--muted)}
+    footer{padding:28px 0 48px; color:#8690b3; font-size:13px; display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; border-top:1px solid var(--line); margin-top:16px}
+    .mono{font-family:"IBM Plex Mono",monospace}
+    @media (max-width: 980px){
+      .projects{grid-template-columns:repeat(2, minmax(0,1fr))}
+      .about{grid-template-columns:1fr}
+    }
+    @media (max-width: 640px){
+      .navlinks .hide-sm{display:none}
+      .hero{padding-top:56px}
+      .projects{grid-template-columns:1fr}
+      .stats{grid-template-columns:1fr; gap:0}
+      .lead{font-size:16px}
+      .contact-box{padding:24px}
+    }
+  </style>
+</head>
+<body>
+  <div class="bg"></div>
+  <div class="grid"></div>
+
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#top">
+        <span class="logo">&lt;/&gt;</span>
+        <span>jotham<span style="color:var(--accent)">.wapmaster</span></span>
+      </a>
+      <nav class="navlinks">
+        <a class="hide-sm" href="#projects">Projects</a>
+        <a class="hide-sm" href="#about">About</a>
+        <a class="pill" href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap">
+        <div class="eyebrow">Developer / Builder</div>
+        <h1>Hi, I'm <span class="grad">Jotham.</span><br>I build useful web systems.</h1>
+        <p class="lead">I design and build practical websites and systems &mdash; from business tools to learning platforms &mdash; focused on solving real problems.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="#projects">
+            View my projects
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-5 5 5-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="mailto:jothammycahater@gmail.com">Email me</a>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <b>4+</b>
+            <span>Live projects</span>
+          </div>
+          <div class="stat">
+            <b>Web</b>
+            <span>Systems &amp; sites</span>
+          </div>
+          <div class="stat">
+            <b>PH</b>
+            <span>Based in the Philippines</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="kicker">// Selected work</div>
+            <h2>Mga site at system na ginawa ko</h2>
+          </div>
+          <p>A collection of the projects I've built and deployed under wapmaster.xyz.</p>
+        </div>
+
+        <div class="projects">
+          <a class="card" href="https://ojt.wapmaster.xyz" target="_blank" rel="noopener">
+            <div class="card-top">
+              <div class="icon">🎮</div>
+              <span class="tag">Management System</span>
+            </div>
+            <h3>WapMaster OJT</h3>
+            <p>A web-based On-the-Job Training (OJT) management system designed to manage student attendance, monitor training activities, and maintain internship records. It provides student login and logout, attendance monitoring, and centralized OJT record management to streamline training administration and supervision.</p>
+            <div class="card-foot">
+              <span class="link">Visit site <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="meta">ojt.wapmaster.xyz</span>
+            </div>
+          </a>
+
+          <a class="card" href="https://mbh.wapmaster.xyz" target="_blank" rel="noopener">
+            <div class="card-top">
+              <div class="icon">🏢</div>
+              <span class="tag">Business System</span>
+            </div>
+            <h3>MBH System</h3>
+            <p>A business management system for MBH Service Center &mdash; handling operations, records, and day-to-day workflows in one place.</p>
+            <div class="card-foot">
+              <span class="link">Visit site <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="meta">mbh.wapmaster.xyz</span>
+            </div>
+          </a>
+
+          <a class="card" href="https://wapmaster.xyz" target="_blank" rel="noopener">
+            <div class="card-top">
+              <div class="icon">🧾</div>
+              <span class="tag">POS / Tools</span>
+            </div>
+            <h3>WapPOS</h3>
+            <p>A point-of-sale solution built for practical day-to-day business use, with deployment and support tooling.</p>
+            <div class="card-foot">
+              <span class="link">Visit site <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="meta">wapmaster.xyz</span>
+            </div>
+          </a>
+
+          <a class="card" href="https://ajdiagnostic.wapmaster.xyz" target="_blank" rel="noopener">
+            <div class="card-top">
+              <div class="icon">🔬</div>
+              <span class="tag">Health System</span>
+            </div>
+            <h3>AJ Diagnostic Laboratory</h3>
+            <p>A diagnostic laboratory management system for handling patient records, lab workflows, and reporting.</p>
+            <div class="card-foot">
+              <span class="link">Visit site <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <span class="meta">ajdiagnostic.wapmaster.xyz</span>
+            </div>
+          </a>
+
+          <div class="card" style="border-style:dashed;">
+            <div class="card-top">
+              <div class="icon">🚀</div>
+              <span class="tag">In progress</span>
+            </div>
+            <h3>More coming soon</h3>
+            <p>More projects and experiments are on the way. This portfolio grows as I build.</p>
+            <div class="card-foot">
+              <span class="meta" style="color:var(--accent)">building...</span>
+              <span class="meta">wapmaster.xyz</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <div class="kicker">// About</div>
+            <h2>A bit about me</h2>
+          </div>
+        </div>
+        <div class="about">
+          <div class="panel">
+            <p>I'm <strong style="color:var(--text)">Jotham</strong>, a developer who enjoys building practical systems that people actually use. I work on web apps, business tools, and learning platforms &mdash; turning ideas into working products.</p>
+            <p>Most of my projects are built around real needs: managing operations, tracking records, and making everyday work easier.</p>
+            <div class="chips">
+              <span class="chip">Web Apps</span>
+              <span class="chip">Business Systems</span>
+              <span class="chip">POS</span>
+              <span class="chip">Learning Platforms</span>
+              <span class="chip">Deployment</span>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="kicker" style="margin-bottom:14px">Quick info</div>
+            <p><span class="mono" style="color:#7f8ab3">name</span><br><span style="color:var(--text);font-size:16px">Jotham</span></p>
+            <p><span class="mono" style="color:#7f8ab3">domain</span><br><span style="color:var(--text);font-size:16px">jotham.wapmaster.xyz</span></p>
+            <p><span class="mono" style="color:#7f8ab3">email</span><br><a href="mailto:jothammycahater@gmail.com" style="color:var(--accent)">jothammycahater@gmail.com</a></p>
+            <p style="margin-bottom:0"><span class="mono" style="color:#7f8ab3">network</span><br><a href="https://wapmaster.xyz" target="_blank" rel="noopener" style="color:var(--accent)">wapmaster.xyz</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <div class="contact-box">
+          <div>
+            <div class="kicker">// Contact</div>
+            <h2>Let's build something.</h2>
+            <p>Want to work together or have a question? Reach out.</p>
+          </div>
+          <a class="btn btn-primary" href="mailto:jothammycahater@gmail.com">
+            jothammycahater@gmail.com
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="wrap">
+    <footer>
+      <span>&copy; <span id="y"></span> Jotham. All rights reserved.</span>
+      <span class="mono">jotham.wapmaster.xyz</span>
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
